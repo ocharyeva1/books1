@@ -1,0 +1,34 @@
+import { Link } from 'react-router-dom';
+import { useLocale } from '../app';
+import { pick, publicUrl } from '../lib';
+
+export type BookRow = {
+  id: string; slug: string; cover_path: string | null; status?: string;
+  book_translations: { locale: string; title: string; author_name: string; description: string }[];
+};
+export const BOOK_SELECT = 'id,slug,cover_path,status,sort_order,book_translations(locale,title,author_name,description)';
+
+export function Loading() { return <p className="muted">…</p>; }
+export function Err({ msg }: { msg?: string }) { return msg ? <p className="error">{msg}</p> : null; }
+
+export function Cover({ path, title }: { path: string | null; title: string }) {
+  const url = publicUrl('covers', path);
+  return url ? <img className="cover" src={url} alt={title} loading="lazy" /> : <div className="cover cover-empty"><span>{title}</span></div>;
+}
+
+export function BookCard({ book }: { book: BookRow }) {
+  const locale = useLocale();
+  const tr = pick(book.book_translations, locale);
+  const title = tr?.title ?? book.slug;
+  return (
+    <Link to={`/${locale}/books/${book.slug}`} className="book-card">
+      <Cover path={book.cover_path} title={title} />
+      <div className="book-card-t">{title}</div>
+      {tr?.author_name && <div className="muted small">{tr.author_name}</div>}
+    </Link>
+  );
+}
+
+export function Text({ text }: { text: string }) {
+  return <>{text.split(/\n\s*\n/).map((p, i) => p.trim() && <p key={i}>{p.trim()}</p>)}</>;
+}

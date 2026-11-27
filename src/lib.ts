@@ -1,0 +1,46 @@
+import { useCallback, useEffect, useState } from 'react';
+import { SUPABASE_URL } from './supabase';
+
+export const publicUrl = (bucket: string, path: string | null | undefined) =>
+  path ? `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}` : null;
+
+/** Translation for the locale, falling back to Russian, then to any. */
+export function pick<T extends { locale: string }>(list: T[] | null | undefined, locale: string): T | undefined {
+  if (!list?.length) return undefined;
+  return list.find((t) => t.locale === locale) ?? list.find((t) => t.locale === 'ru') ?? list[0];
+}
+
+export const paragraphs = (text: string) =>
+  text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
+export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
+  const [state, setState] = useState<{ data?: T; error?: string; loading: boolean }>({ loading: true });
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    setState((s) => ({ ...s, loading: true }));
+    fn().then(
+      (data) => alive && setState({ data, loading: false }),
+      (e) => alive && setState({ error: String(e?.message ?? e), loading: false }),
+    );
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [...deps, tick]);
+  const reload = useCallback(() => setTick((t) => t + 1), []);
+  return { ...state, reload };
+}
+
+/** Throws on a Supabase error so useAsync can show it. */
+export function must<T>(r: { data: T | null; error: { message: string } | null }): T {
+  if (r.error) throw new Error(r.error.message);
+  return r.data as T;
+}
+
+export const fmtDate = (iso: string | null | undefined, locale: string) =>
+  iso ? new Date(iso).toLocaleDateString(locale === 'tk' ? 'tk-TM' : locale, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+
+export const slugify = (s: string) =>
+  s.toLowerCase().trim()
+    .replace(/[а-яё]/g, (c) => ({ а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya' } as Record<string,string>)[c] ?? c)
+    .replace(/[çğışöüňäžý]/g, (c) => ({ ç:'c',ğ:'g',ı:'i',ş:'s',ö:'o',ü:'u',ň:'n',ä:'a',ž:'z',ý:'y' } as Record<string,string>)[c] ?? c)
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
