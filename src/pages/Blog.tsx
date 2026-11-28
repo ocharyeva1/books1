@@ -7,6 +7,7 @@ import { Banner, Err, Loading } from './shared';
 /** Blog sections: the key is stored in blog_posts.category. */
 export const CATEGORIES = [
   { key: 'turkmenistan', banner: 'bg-city.jpg' },
+  { key: 'culture', banner: 'bg-reading.jpg' },
   { key: 'medicine', banner: 'med-care.jpg' },
 ] as const;
 
@@ -39,7 +40,7 @@ export default function Blog() {
           {q.data!.map((p) => {
             const tr = pick(p.blog_post_translations, locale);
             const img = publicUrl('blog-images', p.cover_path);
-            const text = (tr?.body ?? '').replace(/^## .*$/gm, '').trim();
+            const text = (tr?.body ?? '').replace(/^## .*$/gm, '').replace(/^!\[.*$/gm, '').trim();
             return (
               <Link key={p.id} to={`/${locale}/blog/${p.slug}`} className="post-card">
                 {img && <img src={img} alt="" className="post-img" loading="lazy" />}

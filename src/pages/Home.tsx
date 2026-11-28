@@ -52,7 +52,7 @@ export default function Home() {
                 <Link key={p.id} to={`/${locale}/blog/${p.slug}`} className="post-card">
                   <div className="muted small">{fmtDate(p.published_at, locale)}</div>
                   <h3>{tr?.title ?? p.slug}</h3>
-                  <p className="muted">{(tr?.body ?? '').replace(/^## .*$/gm, '').trim().slice(0, 180)}{(tr?.body?.length ?? 0) > 180 ? '…' : ''}</p>
+                  <p className="muted">{(tr?.body ?? '').replace(/^## .*$/gm, '').replace(/^!\[.*$/gm, '').trim().slice(0, 180)}{(tr?.body?.length ?? 0) > 180 ? '…' : ''}</p>
                 </Link>
               );
             })}

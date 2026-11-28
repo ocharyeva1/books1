@@ -44,10 +44,20 @@ export function Banner({ image, title, subtitle, children }: { image: string; ti
 }
 
 export function Text({ text }: { text: string }) {
-  // Paragraphs are separated by a blank line; a paragraph starting with "## " is a subheading.
+  // Paragraphs are separated by a blank line; a paragraph starting with "## " is a subheading,
+  // and a paragraph "![caption](./images/file.jpg)" is a picture with a caption.
   return <>{text.split(/\n\s*\n/).map((p, i) => {
     const t = p.trim();
     if (!t) return null;
+    const img = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(t);
+    if (img && /^(https:\/\/|\.\/)/.test(img[2])) {
+      return (
+        <figure key={i} className="fig">
+          <img src={img[2]} alt={img[1]} loading="lazy" />
+          {img[1] && <figcaption>{img[1]}</figcaption>}
+        </figure>
+      );
+    }
     return t.startsWith('## ') ? <h2 key={i}>{t.slice(3)}</h2> : <p key={i}>{t}</p>;
   })}</>;
 }

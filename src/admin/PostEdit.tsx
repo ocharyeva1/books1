@@ -58,7 +58,7 @@ export default function PostEdit() {
           </label>
           <label>Раздел
             <select value={p.category} onChange={(e) => setP({ ...p, category: e.target.value })}>
-              <option value="turkmenistan">Туркменистан</option><option value="medicine">Медицина</option>
+              <option value="turkmenistan">Туркменистан</option><option value="culture">Традиции и культура</option><option value="medicine">Медицина</option>
             </select>
           </label>
         </div>
