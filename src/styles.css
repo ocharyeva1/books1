@@ -91,7 +91,8 @@ img { max-width: 100%; }
 .prose { font-family: var(--serif); font-size: 1.1rem; line-height: 1.75; }
 .reader { max-width: 680px; margin: 0 auto; padding-top: 16px; }
 .reading { font-size: 1.18rem; }
-.reading p { text-indent: 1.5em; margin: 0 0 .9em; }
+.reading p { margin: 0 0 1.3em; }
+.prose p { white-space: pre-line; }
 .pager { display: flex; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; }
 
 .about-in { display: grid; grid-template-columns: 240px 1fr; gap: 36px; }

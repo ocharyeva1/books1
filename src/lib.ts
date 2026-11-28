@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { SUPABASE_URL } from './supabase';
 
+/** Image address: a full URL or a file shipped with the site ("./images/…"), otherwise a Supabase Storage path. */
 export const publicUrl = (bucket: string, path: string | null | undefined) =>
-  path ? `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}` : null;
+  !path ? null : /^(https?:)?\/\/|^\.\//.test(path) ? path : `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}`;
 
 /** Translation for the locale, falling back to Russian, then to any. */
 export function pick<T extends { locale: string }>(list: T[] | null | undefined, locale: string): T | undefined {
