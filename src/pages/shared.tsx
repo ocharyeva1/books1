@@ -45,7 +45,8 @@ export function Banner({ image, title, subtitle, children }: { image: string; ti
 
 export function Text({ text }: { text: string }) {
   // Paragraphs are separated by a blank line; a paragraph starting with "## " is a subheading,
-  // and a paragraph "![caption](./images/file.jpg)" is a picture with a caption.
+  // a paragraph "![caption](./images/file.jpg)" is a picture with a caption,
+  // and a paragraph wrapped in "**…**" is shown in bold.
   return <>{text.split(/\n\s*\n/).map((p, i) => {
     const t = p.trim();
     if (!t) return null;
@@ -58,6 +59,7 @@ export function Text({ text }: { text: string }) {
         </figure>
       );
     }
+    if (t.length > 4 && t.startsWith('**') && t.endsWith('**')) return <p key={i} className="strong"><strong>{t.slice(2, -2)}</strong></p>;
     return t.startsWith('## ') ? <h2 key={i}>{t.slice(3)}</h2> : <p key={i}>{t}</p>;
   })}</>;
 }

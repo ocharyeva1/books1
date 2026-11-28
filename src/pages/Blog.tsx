@@ -40,7 +40,7 @@ export default function Blog() {
           {q.data!.map((p) => {
             const tr = pick(p.blog_post_translations, locale);
             const img = publicUrl('blog-images', p.cover_path);
-            const text = (tr?.body ?? '').replace(/^## .*$/gm, '').replace(/^!\[.*$/gm, '').trim();
+            const text = (tr?.body ?? '').replace(/^## .*$/gm, '').replace(/^!\[.*$/gm, '').replace(/\*\*/g, '').trim();
             return (
               <Link key={p.id} to={`/${locale}/blog/${p.slug}`} className="post-card">
                 {img && <img src={img} alt="" className="post-img" loading="lazy" />}
