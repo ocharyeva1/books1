@@ -1,3 +1,4 @@
+import { a } from './i18n';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLocale } from '../app';
@@ -42,34 +43,34 @@ export default function PostEdit() {
     const path = await uploadImage('blog-images', f, id);
     check(await sb.from('blog_posts').update({ cover_path: path }).eq('id', id));
     setP({ ...p, cover_path: path });
-  }, 'Картинка загружена');
-  const del = () => confirm('Удалить запись?') && s.run(async () => { check(await sb.from('blog_posts').delete().eq('id', id)); nav(`/${locale}/admin/blog`); });
+  }, a('Картинка загружена'));
+  const del = () => confirm(a('Удалить запись?')) && s.run(async () => { check(await sb.from('blog_posts').delete().eq('id', id)); nav(`/${locale}/admin/blog`); });
 
   return (
     <>
-      <p className="muted small"><Link to={`/${locale}/admin/blog`}>← Блог</Link> · <Link to={`/${locale}/blog/${p.slug}`}>Открыть на сайте</Link></p>
+      <p className="muted small"><Link to={`/${locale}/admin/blog`}>{a('← Блог')}</Link> · <Link to={`/${locale}/blog/${p.slug}`}>{a('Открыть на сайте')}</Link></p>
       <div className="form">
         <div className="row">
-          <label>Адрес<input value={p.slug} onChange={(e) => setP({ ...p, slug: e.target.value })} /></label>
-          <label>Статус
+          <label>{a('Адрес')}<input value={p.slug} onChange={(e) => setP({ ...p, slug: e.target.value })} /></label>
+          <label>{a('Статус')}
             <select value={p.status} onChange={(e) => setP({ ...p, status: e.target.value })}>
-              <option value="draft">Черновик</option><option value="published">Опубликована</option>
+              <option value="draft">{a('Черновик')}</option><option value="published">{a('Опубликована')}</option>
             </select>
           </label>
-          <label>Раздел
+          <label>{a('Раздел')}
             <select value={p.category} onChange={(e) => setP({ ...p, category: e.target.value })}>
-              <option value="turkmenistan">Туркменистан</option><option value="culture">Традиции и культура</option><option value="medicine">Медицина</option>
+              <option value="turkmenistan">{a('Туркменистан')}</option><option value="culture">{a('Традиции и культура')}</option><option value="medicine">{a('Медицина')}</option>
             </select>
           </label>
         </div>
         {img && <img src={img} alt="" className="post-img" style={{ maxWidth: 320 }} />}
-        <label className="file">Картинка записи<input type="file" accept="image/*" onChange={(e) => onImg(e.target.files?.[0])} /></label>
+        <label className="file">{a('Картинка записи')}<input type="file" accept="image/*" onChange={(e) => onImg(e.target.files?.[0])} /></label>
         <LocaleTabs value={lang} onChange={setLang} filled={(l) => !!trs[l]?.title} />
-        <label>Заголовок<input value={cur.title} onChange={(e) => setTrs({ ...trs, [lang]: { ...cur, title: e.target.value } })} /></label>
-        <label>Текст<textarea className="editor" rows={18} value={cur.body} onChange={(e) => setTrs({ ...trs, [lang]: { ...cur, body: e.target.value } })} /></label>
-        <div className="row sticky"><button className="btn" disabled={s.busy} onClick={save}>Сохранить</button> {s.view}</div>
+        <label>{a('Заголовок')}<input value={cur.title} onChange={(e) => setTrs({ ...trs, [lang]: { ...cur, title: e.target.value } })} /></label>
+        <label>{a('Текст')}<textarea className="editor" rows={18} value={cur.body} onChange={(e) => setTrs({ ...trs, [lang]: { ...cur, body: e.target.value } })} /></label>
+        <div className="row sticky"><button className="btn" disabled={s.busy} onClick={save}>{a('Сохранить')}</button> {s.view}</div>
       </div>
-      <p><button className="btn danger" onClick={del}>Удалить запись</button></p>
+      <p><button className="btn danger" onClick={del}>{a('Удалить запись')}</button></p>
     </>
   );
 }

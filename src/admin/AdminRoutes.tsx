@@ -1,3 +1,4 @@
+import { a } from './i18n';
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth, useLocale } from '../app';
 import { Loading } from '../pages/shared';
@@ -17,18 +18,18 @@ export default function AdminRoutes() {
   const locale = useLocale();
   if (!ready) return <Loading />;
   if (!user) return <Navigate to={`/${locale}/login`} replace />;
-  if (!user.isAdmin) return <p className="error">Нет прав администратора.</p>;
-  const a = `/${locale}/admin`;
+  if (!user.isAdmin) return <p className="error">{a('Нет прав администратора.')}</p>;
+  const base = `/${locale}/admin`;
   return (
     <div className="admin">
       <nav className="admin-nav">
-        <NavLink end to={a}>Сообщения</NavLink>
-        <NavLink to={`${a}/books`}>Книги</NavLink>
-        <NavLink to={`${a}/blog`}>Блог</NavLink>
-        <NavLink to={`${a}/author`}>Об авторе</NavLink>
-        <NavLink to={`${a}/access`}>Доступ к книгам</NavLink>
-        <NavLink to={`${a}/users`}>Пользователи</NavLink>
-        <NavLink to={`${a}/texts`}>Тексты сайта</NavLink>
+        <NavLink end to={base}>{a('Сообщения')}</NavLink>
+        <NavLink to={`${base}/books`}>{a('Книги')}</NavLink>
+        <NavLink to={`${base}/blog`}>{a('Блог')}</NavLink>
+        <NavLink to={`${base}/author`}>{a('Об авторе')}</NavLink>
+        <NavLink to={`${base}/access`}>{a('Доступ к книгам')}</NavLink>
+        <NavLink to={`${base}/users`}>{a('Пользователи')}</NavLink>
+        <NavLink to={`${base}/texts`}>{a('Тексты сайта')}</NavLink>
       </nav>
       <div className="admin-body">
         <Routes>

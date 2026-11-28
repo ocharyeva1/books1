@@ -1,3 +1,4 @@
+import { a } from './i18n';
 import { useEffect, useState } from 'react';
 import { sb } from '../supabase';
 import { useAsync } from '../lib';
@@ -24,24 +25,24 @@ export default function TextsAdmin() {
       else check(await sb.from('ui_strings').delete().eq('key', key).eq('locale', locale));
     }
     q.reload();
-  }, 'Сохранено. Обновите страницу, чтобы увидеть изменения.');
+  }, a('Сохранено. Обновите страницу, чтобы увидеть изменения.'));
 
   return (
     <>
-      <h1>Тексты сайта</h1>
-      <p className="muted">Здесь можно заменить любую надпись на сайте. Пустое поле — используется стандартный текст (показан серым).</p>
+      <h1>{a('Тексты сайта')}</h1>
+      <p className="muted">{a('Здесь можно заменить любую надпись на сайте. Пустое поле — используется стандартный текст (показан серым).')}</p>
       <LocaleTabs value={lang} onChange={setLang} />
       <div className="form">
         {keys.map((key) => {
           const id = `${lang}|${key}`;
           const def = key === 'site.name' ? dictionaries[lang]['site.defaultName'] : (dictionaries[lang] as Record<string, string>)[key];
           return (
-            <label key={id}><span className="muted small">{key === 'site.name' ? 'Название сайта' : key}</span>
+            <label key={id}><span className="muted small">{key === 'site.name' ? a('Название сайта') : key}</span>
               <input placeholder={def} value={vals[id] ?? ''} onChange={(e) => setVals({ ...vals, [id]: e.target.value })} />
             </label>
           );
         })}
-        <div className="row sticky"><button className="btn" disabled={s.busy} onClick={save}>Сохранить</button> {s.view}</div>
+        <div className="row sticky"><button className="btn" disabled={s.busy} onClick={save}>{a('Сохранить')}</button> {s.view}</div>
       </div>
     </>
   );

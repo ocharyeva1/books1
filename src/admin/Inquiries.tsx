@@ -1,3 +1,4 @@
+import { a, dateLocale } from './i18n';
 import { sb } from '../supabase';
 import { must, pick, useAsync } from '../lib';
 import { Err, Loading } from '../pages/shared';
@@ -17,19 +18,19 @@ export default function Inquiries() {
   const rows = q.data as unknown as Row[];
   return (
     <>
-      <h1>Сообщения</h1>
-      {!rows.length && <p className="muted">Сообщений пока нет.</p>}
+      <h1>{a('Сообщения')}</h1>
+      {!rows.length && <p className="muted">{a('Сообщений пока нет.')}</p>}
       <div className="list">
         {rows.map((r) => (
           <div key={r.id} className={r.status === 'new' ? 'item new' : 'item'}>
             <div className="item-head">
               <b>{r.name}</b> <a href={`mailto:${r.email}`}>{r.email}</a>
-              <span className="muted small"> · {new Date(r.created_at).toLocaleString('ru')} · {r.locale}</span>
+              <span className="muted small"> · {new Date(r.created_at).toLocaleString(dateLocale())} · {r.locale}</span>
               {r.books && <span className="tag">{pick(r.books.book_translations, 'ru')?.title ?? r.books.slug}</span>}
             </div>
             <p className="pre">{r.message}</p>
             <button className="btn small ghost" onClick={() => toggle(r.id, r.status)}>
-              {r.status === 'new' ? 'Отметить обработанным' : 'Вернуть в новые'}
+              {r.status === 'new' ? a('Отметить обработанным') : a('Вернуть в новые')}
             </button>
           </div>
         ))}
