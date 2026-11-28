@@ -25,6 +25,7 @@ export default function Post() {
       <h1>{tr?.title ?? p.slug}</h1>
       {img && <img src={img} alt="" className="post-hero" />}
       <div className="prose"><Text text={tr?.body ?? ''} /></div>
+      <p className="byline">{t('blog.author')}: <Link to={`/${locale}/about`}>{t('site.name') === 'site.name' ? 'Nur Hanym' : t('site.name')}</Link> · {fmtDate(p.published_at ?? p.created_at, locale)}</p>
     </article>
   );
 }
