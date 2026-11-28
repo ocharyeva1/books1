@@ -1,6 +1,6 @@
 :root {
-  --bg: #eaf3fb; --surface: #ffffff; --ink: #1f2a37; --muted: #5e6e80; --line: #d3e3f0;
-  --accent: #9b2c2c; --accent-ink: #ffffff; --soft: #ddebf7; --ok: #2f6b3c; --err: #a3302a;
+  --bg: #dcf3f4; --surface: #ffffff; --ink: #1f2a37; --muted: #557080; --line: #bfe2e6;
+  --accent: #9b2c2c; --accent-ink: #ffffff; --soft: #c9ecef; --ok: #2f6b3c; --err: #a3302a;
   --serif: 'Lora', Georgia, 'Times New Roman', serif; --sans: 'Inter', system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
