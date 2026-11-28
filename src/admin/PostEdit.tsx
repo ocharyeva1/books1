@@ -8,14 +8,14 @@ import { type Locale } from '../i18n';
 import { LocaleTabs, check, uploadImage, useSaver } from './ui';
 
 type Tr = { locale: string; title: string; body: string };
-type P = { id: string; slug: string; cover_path: string | null; status: string; published_at: string | null; blog_post_translations: Tr[] };
+type P = { id: string; slug: string; category: string; cover_path: string | null; status: string; published_at: string | null; blog_post_translations: Tr[] };
 
 export default function PostEdit() {
   const { id = '' } = useParams();
   const locale = useLocale();
   const nav = useNavigate();
   const q = useAsync(async () => must(await sb.from('blog_posts')
-    .select('id,slug,cover_path,status,published_at,blog_post_translations(locale,title,body)').eq('id', id).single()) as P, [id]);
+    .select('id,slug,category,cover_path,status,published_at,blog_post_translations(locale,title,body)').eq('id', id).single()) as P, [id]);
   const [p, setP] = useState<P | null>(null);
   const [trs, setTrs] = useState<Record<string, Tr>>({});
   const [lang, setLang] = useState<Locale>('ru');
@@ -33,7 +33,7 @@ export default function PostEdit() {
 
   const save = () => s.run(async () => {
     const published_at = p.status === 'published' ? p.published_at ?? new Date().toISOString() : p.published_at;
-    check(await sb.from('blog_posts').update({ slug: p.slug.trim(), status: p.status, published_at }).eq('id', id));
+    check(await sb.from('blog_posts').update({ slug: p.slug.trim(), status: p.status, category: p.category, published_at }).eq('id', id));
     setP({ ...p, published_at });
     const rows = Object.values(trs).filter((t) => t.title.trim()).map((t) => ({ post_id: id, locale: t.locale, title: t.title.trim(), body: t.body }));
     if (rows.length) check(await sb.from('blog_post_translations').upsert(rows, { onConflict: 'post_id,locale' }));
@@ -54,6 +54,11 @@ export default function PostEdit() {
           <label>Статус
             <select value={p.status} onChange={(e) => setP({ ...p, status: e.target.value })}>
               <option value="draft">Черновик</option><option value="published">Опубликована</option>
+            </select>
+          </label>
+          <label>Раздел
+            <select value={p.category} onChange={(e) => setP({ ...p, category: e.target.value })}>
+              <option value="turkmenistan">Туркменистан</option><option value="medicine">Медицина</option>
             </select>
           </label>
         </div>

@@ -164,3 +164,4 @@ label.check input { width: auto; }
 .banner .btn { background: #9b2c2c; border-color: #9b2c2c; color: #fff; }
 .post-card { box-shadow: 0 2px 10px rgba(20, 50, 80, .06); }
 .byline { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--serif); font-style: italic; color: var(--muted); text-align: right; }
+.cats { margin: -8px 0 22px; }
