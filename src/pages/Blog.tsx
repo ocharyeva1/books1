@@ -23,7 +23,7 @@ export default function Blog() {
                 {img && <img src={img} alt="" className="post-img" loading="lazy" />}
                 <div className="muted small">{fmtDate(p.published_at ?? p.created_at, locale)}</div>
                 <h3>{tr?.title ?? p.slug}</h3>
-                <p className="muted">{(tr?.body ?? '').slice(0, 220)}{(tr?.body?.length ?? 0) > 220 ? '…' : ''}</p>
+                <p className="muted">{(tr?.body ?? '').replace(/^## .*$/gm, '').trim().slice(0, 220)}{(tr?.body?.length ?? 0) > 220 ? '…' : ''}</p>
               </Link>
             );
           })}

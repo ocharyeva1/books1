@@ -30,5 +30,10 @@ export function BookCard({ book }: { book: BookRow }) {
 }
 
 export function Text({ text }: { text: string }) {
-  return <>{text.split(/\n\s*\n/).map((p, i) => p.trim() && <p key={i}>{p.trim()}</p>)}</>;
+  // Paragraphs are separated by a blank line; a paragraph starting with "## " is a subheading.
+  return <>{text.split(/\n\s*\n/).map((p, i) => {
+    const t = p.trim();
+    if (!t) return null;
+    return t.startsWith('## ') ? <h2 key={i}>{t.slice(3)}</h2> : <p key={i}>{t}</p>;
+  })}</>;
 }
