@@ -9,6 +9,7 @@ export function isLocale(v: string): v is Locale {
 
 const ru = {
   'site.defaultName': 'Книги автора',
+  'home.tagline': 'Стихи о родине, правде и судьбе туркменского народа',
   'nav.home': 'Главная',
   'nav.books': 'Книги',
   'nav.blog': 'Блог',
@@ -68,6 +69,7 @@ type Dict = Record<keyof typeof ru, string>;
 
 const en: Dict = {
   'site.defaultName': "Author's books",
+  'home.tagline': 'Poems about the homeland, truth and the fate of the Turkmen people',
   'nav.home': 'Home', 'nav.books': 'Books', 'nav.blog': 'Blog', 'nav.about': 'About', 'nav.contact': 'Contact',
   'nav.login': 'Sign in', 'nav.account': 'Account', 'nav.admin': 'Admin', 'nav.logout': 'Sign out',
   'home.books': 'Books', 'home.posts': 'From the blog', 'home.allBooks': 'All books', 'home.allPosts': 'All posts',
@@ -93,6 +95,7 @@ const en: Dict = {
 
 const tk: Dict = {
   'site.defaultName': 'Awtoryň kitaplary',
+  'home.tagline': 'Watan, hakykat we türkmen halkynyň ykbaly hakda goşgular',
   'nav.home': 'Baş sahypa', 'nav.books': 'Kitaplar', 'nav.blog': 'Blog', 'nav.about': 'Awtor barada', 'nav.contact': 'Habarlaşmak',
   'nav.login': 'Girmek', 'nav.account': 'Otagym', 'nav.admin': 'Dolandyryş', 'nav.logout': 'Çykmak',
   'home.books': 'Kitaplar', 'home.posts': 'Blogda täzelikler', 'home.allBooks': 'Ähli kitaplar', 'home.allPosts': 'Ähli ýazgylar',
@@ -118,6 +121,7 @@ const tk: Dict = {
 
 const tr: Dict = {
   'site.defaultName': 'Yazarın kitapları',
+  'home.tagline': 'Vatan, hakikat ve Türkmen halkının kaderi üzerine şiirler',
   'nav.home': 'Ana sayfa', 'nav.books': 'Kitaplar', 'nav.blog': 'Blog', 'nav.about': 'Yazar hakkında', 'nav.contact': 'İletişim',
   'nav.login': 'Giriş', 'nav.account': 'Hesabım', 'nav.admin': 'Yönetim', 'nav.logout': 'Çıkış',
   'home.books': 'Kitaplar', 'home.posts': 'Blogdan', 'home.allBooks': 'Tüm kitaplar', 'home.allPosts': 'Tüm yazılar',

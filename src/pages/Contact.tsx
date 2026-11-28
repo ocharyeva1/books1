@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useAuth, useLocale, useT } from '../app';
 import { sb } from '../supabase';
 import { pick, useAsync } from '../lib';
-import { BOOK_SELECT, type BookRow } from './shared';
+import { BOOK_SELECT, Banner, type BookRow } from './shared';
 
 export default function Contact() {
   const locale = useLocale();
@@ -29,10 +29,10 @@ export default function Contact() {
     setState(status === 429 ? 'rate' : 'error');
   }
 
-  if (state === 'ok') return <><h1>{t('contact.title')}</h1><p className="notice">{t('contact.ok')}</p></>;
+  if (state === 'ok') return <><Banner image="bg-city.jpg" title={t('contact.title')} /><p className="notice">{t('contact.ok')}</p></>;
   return (
     <>
-      <h1>{t('contact.title')}</h1>
+      <Banner image="bg-city.jpg" title={t('contact.title')} />
       <form className="form" onSubmit={submit}>
         <label>{t('contact.name')}<input name="name" required maxLength={200} /></label>
         <label>{t('contact.email')}<input name="email" type="email" required maxLength={200} defaultValue={user?.email} /></label>

@@ -1,7 +1,7 @@
 import { useLocale, useT } from '../app';
 import { sb } from '../supabase';
 import { pick, publicUrl, useAsync } from '../lib';
-import { Err, Loading, Text } from './shared';
+import { Banner, Err, Loading, Text } from './shared';
 
 export default function About() {
   const locale = useLocale();
@@ -20,7 +20,7 @@ export default function About() {
   const socials = Object.entries((q.data!.profile?.socials ?? {}) as Record<string, string>).filter(([, v]) => v);
   return (
     <article className="about">
-      <h1>{t('about.title')}</h1>
+      <Banner image="bg-reading.jpg" title={t('about.title')} />
       <div className="about-in">
         {photo && <img src={photo} alt="" className="about-photo" />}
         <div className="prose">

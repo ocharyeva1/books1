@@ -37,8 +37,15 @@ export function must<T>(r: { data: T | null; error: { message: string } | null }
   return r.data as T;
 }
 
-export const fmtDate = (iso: string | null | undefined, locale: string) =>
-  iso ? new Date(iso).toLocaleDateString(locale === 'tk' ? 'tk-TM' : locale, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+const TK_MONTHS = ['ýanwar', 'fewral', 'mart', 'aprel', 'maý', 'iýun', 'iýul', 'awgust', 'sentýabr', 'oktýabr', 'noýabr', 'dekabr'];
+
+/** Browsers have no Turkmen month names, so Turkmen dates are formatted by hand. */
+export function fmtDate(iso: string | null | undefined, locale: string) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (locale === 'tk') return `${d.getFullYear()}-nji ýylyň ${d.getDate()}-nji ${TK_MONTHS[d.getMonth()]}y`;
+  return d.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
+}
 
 export const slugify = (s: string) =>
   s.toLowerCase().trim()

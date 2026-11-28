@@ -1,13 +1,13 @@
 :root {
-  --bg: #faf7f2; --surface: #ffffff; --ink: #2a2420; --muted: #7a6f66; --line: #e7dfd4;
-  --accent: #8a3b2a; --accent-ink: #ffffff; --soft: #f3ece2; --ok: #2f6b3c; --err: #a3302a;
+  --bg: #eaf3fb; --surface: #ffffff; --ink: #1f2a37; --muted: #5e6e80; --line: #d3e3f0;
+  --accent: #9b2c2c; --accent-ink: #ffffff; --soft: #ddebf7; --ok: #2f6b3c; --err: #a3302a;
   --serif: 'Lora', Georgia, 'Times New Roman', serif; --sans: 'Inter', system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1b1816; --surface: #24201d; --ink: #ece4da; --muted: #a59a8f; --line: #3a332e;
-    --accent: #e0907a; --accent-ink: #1b1816; --soft: #2c2723; --ok: #8fcf9c; --err: #f08c84;
+    --bg: #0f1a26; --surface: #172435; --ink: #e6eef6; --muted: #9fb0c2; --line: #26384d;
+    --accent: #f0a08a; --accent-ink: #141c26; --soft: #1d2d41; --ok: #8fcf9c; --err: #f08c84;
     color-scheme: dark;
   }
 }
@@ -151,3 +151,15 @@ label.check input { width: auto; }
 .import summary { cursor: pointer; color: var(--accent); }
 .import textarea { margin: 8px 0; }
 .sticky { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0; }
+
+/* page banners */
+.banner { position: relative; margin: 24px 0 28px; border-radius: 16px; overflow: hidden;
+  min-height: clamp(200px, 32vw, 380px); display: flex; align-items: flex-end;
+  background-size: cover; background-position: center; box-shadow: 0 10px 30px rgba(20, 50, 80, .18); }
+.banner::before { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 20, 35, 0) 35%, rgba(10, 20, 35, .72) 100%); }
+.banner-in { position: relative; padding: clamp(18px, 4vw, 36px); color: #fff; max-width: 720px; }
+.banner-in h1 { color: #fff; margin: 0 0 6px; text-shadow: 0 2px 12px rgba(0, 0, 0, .45); }
+.banner-in p { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(1rem, 2.2vw, 1.25rem); text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+.banner .btn { background: #9b2c2c; border-color: #9b2c2c; color: #fff; }
+.post-card { box-shadow: 0 2px 10px rgba(20, 50, 80, .06); }

@@ -1,3 +1,4 @@
+import type React from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../app';
 import { pick, publicUrl } from '../lib';
@@ -26,6 +27,19 @@ export function BookCard({ book }: { book: BookRow }) {
       <div className="book-card-t">{title}</div>
       {tr?.author_name && <div className="muted small">{tr.author_name}</div>}
     </Link>
+  );
+}
+
+/** Wide picture with a title on top, used at the top of the main pages. */
+export function Banner({ image, title, subtitle, children }: { image: string; title: string; subtitle?: string; children?: React.ReactNode }) {
+  return (
+    <section className="banner" style={{ backgroundImage: `url(./images/${image})` }}>
+      <div className="banner-in">
+        <h1>{title}</h1>
+        {subtitle && <p>{subtitle}</p>}
+        {children}
+      </div>
+    </section>
   );
 }
 

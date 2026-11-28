@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLocale, useT } from '../app';
 import { sb } from '../supabase';
 import { fmtDate, must, pick, publicUrl, useAsync } from '../lib';
-import { BOOK_SELECT, BookCard, Err, Loading, type BookRow } from './shared';
+import { BOOK_SELECT, Banner, BookCard, Err, Loading, type BookRow } from './shared';
 
 export default function Home() {
   const locale = useLocale();
@@ -23,8 +23,12 @@ export default function Home() {
   const bio = pick(d.bio, locale)?.biography ?? '';
   const photo = publicUrl('author', d.photo);
 
+  const brand = t('site.name') === 'site.name' ? t('site.defaultName') : t('site.name');
   return (
     <>
+      <Banner image="bg-reading.jpg" title={brand} subtitle={t('home.tagline')}>
+        <Link to={`/${locale}/books`} className="btn">{t('nav.books')}</Link>
+      </Banner>
       {(bio || photo) && (
         <section className="hero">
           {photo && <img src={photo} alt="" className="hero-photo" />}

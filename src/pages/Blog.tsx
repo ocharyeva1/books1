@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLocale, useT } from '../app';
 import { sb } from '../supabase';
 import { fmtDate, must, pick, publicUrl, useAsync } from '../lib';
-import { Err, Loading } from './shared';
+import { Banner, Err, Loading } from './shared';
 
 export default function Blog() {
   const locale = useLocale();
@@ -12,7 +12,7 @@ export default function Blog() {
     .eq('status', 'published').order('published_at', { ascending: false, nullsFirst: false })), []);
   return (
     <>
-      <h1>{t('nav.blog')}</h1>
+      <Banner image="bg-city.jpg" title={t('nav.blog')} />
       {q.loading ? <Loading /> : q.error ? <Err msg={q.error} /> : !q.data!.length ? <p className="muted">{t('blog.empty')}</p> : (
         <div className="posts">
           {q.data!.map((p) => {
