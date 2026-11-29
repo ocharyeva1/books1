@@ -1,4 +1,3 @@
-import { a } from './i18n';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useLocale } from '../app';
@@ -31,17 +30,17 @@ export default function ChapterEdit() {
 
   return (
     <>
-      <p className="muted small"><Link to={`/${locale}/admin/books/${c.book_id}`}>{a('← К книге')}</Link> {a('· язык:')} {c.locale}</p>
+      <p className="muted small"><Link to={`/${locale}/admin/books/${c.book_id}`}>← К книге</Link> · язык: {c.locale}</p>
       <div className="form">
-        <label>{a('Название главы')}<input value={c.title} onChange={(e) => setC({ ...c, title: e.target.value })} /></label>
+        <label>Название главы<input value={c.title} onChange={(e) => setC({ ...c, title: e.target.value })} /></label>
         <div className="row">
-          <label>{a('Номер')}<input type="number" value={c.ord} onChange={(e) => setC({ ...c, ord: Number(e.target.value) })} style={{ width: 90 }} /></label>
-          <label className="check"><input type="checkbox" checked={c.is_free_excerpt} onChange={(e) => setC({ ...c, is_free_excerpt: e.target.checked })} /> {a('Бесплатный отрывок (видят все)')}</label>
+          <label>Номер<input type="number" value={c.ord} onChange={(e) => setC({ ...c, ord: Number(e.target.value) })} style={{ width: 90 }} /></label>
+          <label className="check"><input type="checkbox" checked={c.is_free_excerpt} onChange={(e) => setC({ ...c, is_free_excerpt: e.target.checked })} /> Бесплатный отрывок (видят все)</label>
         </div>
-        <label>{a('Текст')} <span className="muted small">{a('— абзацы разделяйте пустой строкой · слов:')} {words}</span>
+        <label>Текст <span className="muted small">— абзацы разделяйте пустой строкой · слов: {words}</span>
           <textarea className="editor" rows={28} value={c.content} onChange={(e) => setC({ ...c, content: e.target.value })} />
         </label>
-        <div className="row sticky"><button className="btn" disabled={s.busy} onClick={save}>{a('Сохранить главу')}</button> {s.view}</div>
+        <div className="row sticky"><button className="btn" disabled={s.busy} onClick={save}>Сохранить главу</button> {s.view}</div>
       </div>
     </>
   );

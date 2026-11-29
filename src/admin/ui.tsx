@@ -1,4 +1,3 @@
-import { a } from './i18n';
 import { useState, type ReactNode } from 'react';
 import { sb } from '../supabase';
 import { locales, localeNames, type Locale } from '../i18n';
@@ -27,7 +26,7 @@ export async function uploadImage(bucket: 'covers' | 'blog-images' | 'author', f
 export function useSaver() {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const run = async (fn: () => Promise<unknown>, okText = a('Сохранено')) => {
+  const run = async (fn: () => Promise<unknown>, okText = 'Сохранено') => {
     setBusy(true); setMsg(null);
     try { await fn(); setMsg({ ok: true, text: okText }); }
     catch (e) { setMsg({ ok: false, text: String((e as Error).message ?? e) }); }
