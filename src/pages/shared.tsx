@@ -43,6 +43,20 @@ export function Banner({ image, title, subtitle, children }: { image: string; ti
   );
 }
 
+/** Text with inline links written as [label](https://…); only https links become clickable. */
+function Inline({ text }: { text: string }) {
+  const parts: React.ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;
+  let last = 0;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    parts.push(<a key={m.index} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a>);
+    last = m.index + m[0].length;
+  }
+  parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
 export function Text({ text }: { text: string }) {
   // Paragraphs are separated by a blank line; a paragraph starting with "## " is a subheading,
   // a paragraph "![caption](./images/file.jpg)" is a picture with a caption,
@@ -59,7 +73,7 @@ export function Text({ text }: { text: string }) {
         </figure>
       );
     }
-    if (t.length > 4 && t.startsWith('**') && t.endsWith('**')) return <p key={i} className="strong"><strong>{t.slice(2, -2)}</strong></p>;
-    return t.startsWith('## ') ? <h2 key={i}>{t.slice(3)}</h2> : <p key={i}>{t}</p>;
+    if (t.length > 4 && t.startsWith('**') && t.endsWith('**')) return <p key={i} className="strong"><strong><Inline text={t.slice(2, -2)} /></strong></p>;
+    return t.startsWith('## ') ? <h2 key={i}>{t.slice(3)}</h2> : <p key={i}><Inline text={t} /></p>;
   })}</>;
 }
