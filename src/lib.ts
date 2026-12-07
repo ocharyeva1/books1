@@ -52,3 +52,20 @@ export const slugify = (s: string) =>
     .replace(/[а-яё]/g, (c) => ({ а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya' } as Record<string,string>)[c] ?? c)
     .replace(/[çğışöüňäžý]/g, (c) => ({ ç:'c',ğ:'g',ı:'i',ş:'s',ö:'o',ü:'u',ň:'n',ä:'a',ž:'z',ý:'y' } as Record<string,string>)[c] ?? c)
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+/** Price shown under every book and the WhatsApp number that receives purchase requests. */
+export const BOOK_PRICE_USD = 9.99;
+export const WHATSAPP_NUMBER = '18455498279';
+
+export const priceText = (locale: string) =>
+  locale === 'en' ? `$${BOOK_PRICE_USD.toFixed(2)}` : `${BOOK_PRICE_USD.toFixed(2).replace('.', ',')} $`;
+
+const WA_MESSAGE: Record<string, (title: string) => string> = {
+  ru: (n) => `Здравствуйте, меня интересует книга «${n}». Как можно ее купить?`,
+  tk: (n) => `Salam, meni «${n}» kitaby gyzyklandyrýar. Ony nädip satyn alyp bolar?`,
+  en: (n) => `Hello, I am interested in the book "${n}". How can I buy it?`,
+  tr: (n) => `Merhaba, «${n}» kitabıyla ilgileniyorum. Nasıl satın alabilirim?`,
+};
+
+export const whatsappLink = (locale: string, title: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent((WA_MESSAGE[locale] ?? WA_MESSAGE.ru)(title))}`;

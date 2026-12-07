@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useAuth, useLocale, useT } from '../app';
 import { sb } from '../supabase';
 import { must, pick, useAsync } from '../lib';
-import { BOOK_SELECT, Err, Loading, Text, type BookRow } from './shared';
+import { BOOK_SELECT, BuyButton, Err, Loading, Text, type BookRow } from './shared';
 import { type Chapter } from './chapters';
 
 export default function Reader() {
@@ -69,7 +69,7 @@ export default function Reader() {
         <div className="notice">
           <p>{t('reader.locked')}</p>
           {!user && <Link className="btn" to={`/${locale}/login`}>{t('nav.login')}</Link>}{' '}
-          <Link className="btn ghost" to={`/${locale}/contact?book=${encodeURIComponent(book.slug)}`}>{t('books.request')}</Link>
+          <BuyButton title={title} ghost />
         </div>
       ) : <div className="prose reading"><Text text={content} /></div>}
       <nav className="pager">

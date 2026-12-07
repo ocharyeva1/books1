@@ -59,6 +59,11 @@ img { max-width: 100%; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 28px 22px; }
 .book-card { color: var(--ink); display: block; }
+.book-card-link { color: var(--ink); display: block; }
+.book-card-link:hover { text-decoration: none; }
+.book-card-link:hover .cover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.16); }
+.price { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--accent); margin: 6px 0 8px; }
+.book-main .price { font-size: 28px; margin: 4px 0 14px; }
 .book-card:hover { text-decoration: none; }
 .book-card:hover .cover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.16); }
 .book-card-t { font-family: var(--serif); font-weight: 600; margin-top: 10px; line-height: 1.3; }

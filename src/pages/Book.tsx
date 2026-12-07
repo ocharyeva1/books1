@@ -3,7 +3,7 @@ import { useAuth, useLocale, useT } from '../app';
 import { sb } from '../supabase';
 import { must, pick, useAsync } from '../lib';
 import { localeNames, type Locale } from '../i18n';
-import { BOOK_SELECT, Cover, Err, Loading, Text, type BookRow } from './shared';
+import { BOOK_SELECT, BuyButton, Cover, Err, Loading, Price, Text, type BookRow } from './shared';
 import { loadChapters } from './chapters';
 
 export default function Book() {
@@ -43,6 +43,7 @@ export default function Book() {
       <div className="book-main">
         <h1>{title}</h1>
         {tr?.author_name && <p className="muted">{tr.author_name}</p>}
+        <Price />
         {tr?.description && <div className="prose"><Text text={tr.description} /></div>}
 
         <div className="notice">
@@ -50,7 +51,7 @@ export default function Book() {
             <>
               <p>{t('books.noAccess')}</p>
               {!user && <p className="muted small">{t('books.loginToRead')} <Link to={`/${locale}/login`}>{t('nav.login')}</Link></p>}
-              <Link className="btn" to={`/${locale}/contact?book=${encodeURIComponent(book.slug)}`}>{t('books.request')}</Link>
+              <BuyButton title={title} />
             </>
           )}
           {lastChapter && <p><Link className="btn" to={read(lastChapter)}>{t('books.continue')}</Link></p>}

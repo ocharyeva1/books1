@@ -1,7 +1,7 @@
 import type React from 'react';
 import { Link } from 'react-router-dom';
-import { useLocale } from '../app';
-import { pick, publicUrl } from '../lib';
+import { useLocale, useT } from '../app';
+import { pick, priceText, publicUrl, whatsappLink } from '../lib';
 
 export type BookRow = {
   id: string; slug: string; cover_path: string | null; status?: string;
@@ -17,16 +17,33 @@ export function Cover({ path, title }: { path: string | null; title: string }) {
   return url ? <img className="cover" src={url} alt={title} loading="lazy" /> : <div className="cover cover-empty"><span>{title}</span></div>;
 }
 
+export function BuyButton({ title, ghost, small }: { title: string; ghost?: boolean; small?: boolean }) {
+  const locale = useLocale();
+  const t = useT();
+  return (
+    <a className={`btn${ghost ? ' ghost' : ''}${small ? ' sm' : ''}`} href={whatsappLink(locale, title)} target="_blank" rel="noopener noreferrer">{t('books.buy')}</a>
+  );
+}
+
+export function Price() {
+  const locale = useLocale();
+  return <div className="price">{priceText(locale)}</div>;
+}
+
 export function BookCard({ book }: { book: BookRow }) {
   const locale = useLocale();
   const tr = pick(book.book_translations, locale);
   const title = tr?.title ?? book.slug;
   return (
-    <Link to={`/${locale}/books/${book.slug}`} className="book-card">
-      <Cover path={book.cover_path} title={title} />
-      <div className="book-card-t">{title}</div>
-      {tr?.author_name && <div className="muted small">{tr.author_name}</div>}
-    </Link>
+    <div className="book-card">
+      <Link to={`/${locale}/books/${book.slug}`} className="book-card-link">
+        <Cover path={book.cover_path} title={title} />
+        <div className="book-card-t">{title}</div>
+        {tr?.author_name && <div className="muted small">{tr.author_name}</div>}
+      </Link>
+      <Price />
+      <BuyButton title={title} small />
+    </div>
   );
 }
 
